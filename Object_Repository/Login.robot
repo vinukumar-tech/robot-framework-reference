@@ -5,4 +5,4 @@ ${USERNAME}    Admin
 ${PASSWORD}    admin123        
 *** Test Cases ***                
 Login    
-   
+  login  
