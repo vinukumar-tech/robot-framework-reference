@@ -1,6 +1,7 @@
 *** Settings ***
 Library      SeleniumLibrary
 Resource    ../Global_Environment/Global_Env.robot
+Resource    ../Object_Repository/Login_obj.robot
 
 Library    String
 Library    DateTime
@@ -9,7 +10,7 @@ Library    OperatingSystem
 
 
 *** Keywords ***  
-DRE Login 
+Absa Login 
 
    SeleniumLibrary.Open Browser  ${URL}   browser=Chrome  options=add_argument("--ignore-certificate-errors");add_experimental_option("detach", True)
    Sleep  3s

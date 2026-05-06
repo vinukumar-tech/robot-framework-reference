@@ -1,7 +1,8 @@
 *** Settings ***
-Resource  ../../User_Defined_Keywords/Login_udk.robot
+Resource    ../User_Defined_Keywords/Login_udk.robot
+
 
 *** Test Cases ***
-    
-Login  
-    Login
+Verify User Login
+
+    Absa Login
