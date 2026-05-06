@@ -6,3 +6,4 @@ Resource    ../User_Defined_Keywords/Login_udk.robot
 Verify User Login
 
     Absa Login
+    Logout

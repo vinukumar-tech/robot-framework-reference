@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.11.2 on win32)" generated="2026-05-06T15:31:48.013446" rpa="false" schemaversion="5">
+<suite id="s1" name="Diwa-Project-1" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1">
+<suite id="s1-s1" name="Test Suite" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1\Test_Suite">
+<suite id="s1-s1-s1" name="Absa Profile creation" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1\Test_Suite\Absa_Profile_creation.robot">
+<test id="s1-s1-s1-t1" name="Verify User Login" line="6">
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-06T15:31:50.764365" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>browser=Chrome</arg>
+<arg>options=add_argument("--ignore-certificate-errors");add_experimental_option("detach", True)</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-06T15:31:50.762365" elapsed="8.865895"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-06T15:32:02.632340" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-06T15:31:59.629510" elapsed="3.004163"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-05-06T15:32:02.633673" elapsed="0.398509"/>
+</kw>
+<kw name="Set Focus To Element" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<doc>Sets the focus to the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-06T15:32:03.032696" elapsed="0.056505"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-06T15:32:03.092732" level="INFO">Typing text 'Vinukumar' into text field '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<arg>${users}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-06T15:32:03.090705" elapsed="1.032979"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-06T15:32:04.127223" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<arg>${pwd}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-06T15:32:04.124690" elapsed="0.427669"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-06T15:32:04.553357" elapsed="0.116450"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-05-06T15:32:04.672852" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-06T15:32:04.670805" elapsed="1.037423"/>
+</kw>
+<status status="PASS" start="2026-05-06T15:31:50.759373" elapsed="14.950867"/>
+</kw>
+<kw name="Logout" owner="Login_udk">
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<msg time="2026-05-06T15:32:11.305050" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-05-06T15:32:11.310132" level="FAIL">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 4. Please logout from other sessions.
+Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 4. Please logout from other sessions.}
+  (Session info: chrome=147.0.7727.138)
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff65214a8e5+14e45]
+	chromedriver!GetHandleVerifier [0x7ff65214a950+14eb0]
+	chromedriver!(No symbol) [0x7ff651ebd6ed]
+	chromedriver!(No symbol) [0x7ff651f652d8]
+	chromedriver!(No symbol) [0x7ff651f090e8]
+	chromedriver!(No symbol) [0x7ff651f09fc3]
+	chromedriver!GetHandleVerifier [0x7ff652460149+32a6a9]
+	chromedriver!GetHandleVerifier [0x7ff65245a715+324c75]
+	chromedriver!GetHandleVerifier [0x7ff65247c012+346572]
+	chromedriver!GetHandleVerifier [0x7ff652167cb5+32215]
+	chromedriver!GetHandleVerifier [0x7ff65217087c+3addc]
+	chromedriver!GetHandleVerifier [0x7ff6521540e4+1e644]
+	chromedriver!GetHandleVerifier [0x7ff652154296+1e7f6]
+	chromedriver!GetHandleVerifier [0x7ff652138737+2c97]
+	KERNEL32!BaseThreadInitThunk [0x7ffcefdce8d7+17]
+	ntdll!RtlUserThreadStart [0x7ffcf0d2c48c+2c]
+</msg>
+<arg>${Profile Image}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="FAIL" start="2026-05-06T15:32:05.747399" elapsed="6.517293">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 4. Please logout from other sessions.
+Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 4. Please logout from other sessions.}
+  (Session info: chrome=147.0.7727.138)
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff65214a8e5+14e45]
+	chromedriver!GetHandleVerifier [0x7ff65214a950+14eb0]
+	chromedriver!(No symbol) [0x7ff651ebd6ed]
+	chromedriver!(No symbol) [0x7ff651f652d8]
+	chromedriver!(No symbol) [0x7ff651f090e8]
+	chromedriver!(No symbol) [0x7ff651f09fc3]
+	chromedriver!GetHandleVerifier [0x7ff652460149+32a6a9]
+	chromedriver!GetHandleVerifier [0x7ff65245a715+324c75]
+	chromedriver!GetHandleVerifier [0x7ff65247c012+346572]
+	chromedriver!GetHandleVerifier [0x7ff652167cb5+32215]
+	chromedriver!GetHandleVerifier [0x7ff65217087c+3addc]
+	chromedriver!GetHandleVerifier [0x7ff6521540e4+1e644]
+	chromedriver!GetHandleVerifier [0x7ff652154296+1e7f6]
+	chromedriver!GetHandleVerifier [0x7ff652138737+2c97]
+	KERNEL32!BaseThreadInitThunk [0x7ffcefdce8d7+17]
+	ntdll!RtlUserThreadStart [0x7ffcf0d2c48c+2c]
+</status>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${Profile Image}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-05-06T15:32:12.266224" elapsed="0.000509"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${Logout}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="NOT RUN" start="2026-05-06T15:32:12.267774" elapsed="0.001007"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${Logout}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-05-06T15:32:12.269773" elapsed="0.000000"/>
+</kw>
+<status status="FAIL" start="2026-05-06T15:32:05.746387" elapsed="6.524895">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 4. Please logout from other sessions.
+Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 4. Please logout from other sessions.}
+  (Session info: chrome=147.0.7727.138)
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff65214a8e5+14e45]
+	chromedriver!GetHandleVerifier [0x7ff65214a950+14eb0]
+	chromedriver!(No symbol) [0x7ff651ebd6ed]
+	chromedriver!(No symbol) [0x7ff651f652d8]
+	chromedriver!(No symbol) [0x7ff651f090e8]
+	chromedriver!(No symbol) [0x7ff651f09fc3]
+	chromedriver!GetHandleVerifier [0x7ff652460149+32a6a9]
+	chromedriver!GetHandleVerifier [0x7ff65245a715+324c75]
+	chromedriver!GetHandleVerifier [0x7ff65247c012+346572]
+	chromedriver!GetHandleVerifier [0x7ff652167cb5+32215]
+	chromedriver!GetHandleVerifier [0x7ff65217087c+3addc]
+	chromedriver!GetHandleVerifier [0x7ff6521540e4+1e644]
+	chromedriver!GetHandleVerifier [0x7ff652154296+1e7f6]
+	chromedriver!GetHandleVerifier [0x7ff652138737+2c97]
+	KERNEL32!BaseThreadInitThunk [0x7ffcefdce8d7+17]
+	ntdll!RtlUserThreadStart [0x7ffcf0d2c48c+2c]
+</status>
+</kw>
+<status status="FAIL" start="2026-05-06T15:31:50.626301" elapsed="21.653454">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 4. Please logout from other sessions.
+Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 4. Please logout from other sessions.}
+  (Session info: chrome=147.0.7727.138)
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff65214a8e5+14e45]
+	chromedriver!GetHandleVerifier [0x7ff65214a950+14eb0]
+	chromedriver!(No symbol) [0x7ff651ebd6ed]
+	chromedriver!(No symbol) [0x7ff651f652d8]
+	chromedriver!(No symbol) [0x7ff651f090e8]
+	chromedriver!(No symbol) [0x7ff651f09fc3]
+	chromedriver!GetHandleVerifier [0x7ff652460149+32a6a9]
+	chromedriver!GetHandleVerifier [0x7ff65245a715+324c75]
+	chromedriver!GetHandleVerifier [0x7ff65247c012+346572]
+	chromedriver!GetHandleVerifier [0x7ff652167cb5+32215]
+	chromedriver!GetHandleVerifier [0x7ff65217087c+3addc]
+	chromedriver!GetHandleVerifier [0x7ff6521540e4+1e644]
+	chromedriver!GetHandleVerifier [0x7ff652154296+1e7f6]
+	chromedriver!GetHandleVerifier [0x7ff652138737+2c97]
+	KERNEL32!BaseThreadInitThunk [0x7ffcefdce8d7+17]
+	ntdll!RtlUserThreadStart [0x7ffcf0d2c48c+2c]
+</status>
+</test>
+<status status="FAIL" start="2026-05-06T15:31:48.968440" elapsed="24.254694"/>
+</suite>
+<status status="FAIL" start="2026-05-06T15:31:48.943238" elapsed="24.511828"/>
+</suite>
+<status status="FAIL" start="2026-05-06T15:31:48.112210" elapsed="25.382555"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Diwa-Project-1" id="s1" pass="0" fail="1" skip="0">Diwa-Project-1</stat>
+<stat name="Test Suite" id="s1-s1" pass="0" fail="1" skip="0">Diwa-Project-1.Test Suite</stat>
+<stat name="Absa Profile creation" id="s1-s1-s1" pass="0" fail="1" skip="0">Diwa-Project-1.Test Suite.Absa Profile creation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

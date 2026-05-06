@@ -21,3 +21,9 @@ Absa Login
     SeleniumLibrary.Input Text     ${password}    ${pwd} 
     Maximize Browser Window   
     SeleniumLibrary.Click Element     ${SignIn}   
+
+Logout 
+      Wait Until Element Is Enabled   ${Profile Image}  60s
+      SeleniumLibrary.Click Element     ${Profile Image} 
+      Wait Until Element Is Enabled   ${Logout}  60s
+      SeleniumLibrary.Click Element     ${Logout}
