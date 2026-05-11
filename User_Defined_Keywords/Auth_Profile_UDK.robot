@@ -7,9 +7,8 @@ Library    Collections
 Library    OperatingSystem
 
 
-*** Keywords ***  
+*** Keywords ***
 Auth creation
-
-Click Element      ${Config tab }   
-Click Element      ${config profile management}
-Click Element      ${Authorization profile}
+    Click Element    ${Config tab}
+    Click Element    ${config profile management}
+    Click Element    ${Authorization profile}

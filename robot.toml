@@ -1,0 +1,7 @@
+[tool.robotcode]
+
+python-path = [
+    ".",
+    "./Resources",
+    "./Libraries"
+]

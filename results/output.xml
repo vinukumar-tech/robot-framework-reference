@@ -1,106 +1,207 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.11.2 on win32)" generated="2026-05-06T15:44:30.898579" rpa="false" schemaversion="5">
+<robot generator="Robot 7.4.2 (Python 3.14.4 on win32)" generated="2026-05-08T17:21:36.776198" rpa="false" schemaversion="5">
 <suite id="s1" name="Diwa-Project-1" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1">
 <suite id="s1-s1" name="Test Suite" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1\Test_Suite">
 <suite id="s1-s1-s1" name="Absa Profile creation" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1\Test_Suite\Absa_Profile_creation.robot">
-<test id="s1-s1-s1-t1" name="Verify User Login" line="6">
+<test id="s1-s1-s1-t1" name="Verify User Login" line="7">
 <kw name="Absa Login" owner="Login_udk">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-05-06T15:44:32.317676" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<msg time="2026-05-08T17:21:37.246168" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
 <arg>${URL}</arg>
 <arg>browser=Chrome</arg>
 <arg>options=add_argument("--ignore-certificate-errors");add_experimental_option("detach", True)</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-05-06T15:44:32.316160" elapsed="13.540574"/>
+<status status="PASS" start="2026-05-08T17:21:37.245534" elapsed="6.940530"/>
 </kw>
 <kw name="Sleep" owner="BuiltIn">
-<msg time="2026-05-06T15:44:48.867367" level="INFO">Slept 3 seconds.</msg>
+<msg time="2026-05-08T17:21:47.187636" level="INFO">Slept 3 seconds.</msg>
 <arg>3s</arg>
 <doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2026-05-06T15:44:45.859811" elapsed="3.010167"/>
+<status status="PASS" start="2026-05-08T17:21:44.186596" elapsed="3.001444"/>
 </kw>
 <kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
 <arg>${username1}</arg>
 <arg>60s</arg>
 <doc>Waits until the element ``locator`` is enabled.</doc>
-<status status="PASS" start="2026-05-06T15:44:48.871331" elapsed="0.803265"/>
+<status status="PASS" start="2026-05-08T17:21:47.188346" elapsed="0.060796"/>
 </kw>
 <kw name="Set Focus To Element" owner="SeleniumLibrary">
 <arg>${username1}</arg>
 <doc>Sets the focus to the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-06T15:44:49.674596" elapsed="0.368347"/>
+<status status="PASS" start="2026-05-08T17:21:47.249365" elapsed="0.009939"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-05-06T15:44:50.054135" level="INFO">Typing text 'nikita' into text field '//input[@id='usernameUserInput']'.</msg>
+<msg time="2026-05-08T17:21:47.262069" level="INFO">Typing text 'nikita' into text field '//input[@id='usernameUserInput']'.</msg>
 <arg>${username1}</arg>
 <arg>${users}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-06T15:44:50.052136" elapsed="1.535606"/>
+<status status="PASS" start="2026-05-08T17:21:47.261117" elapsed="0.087564"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-05-06T15:44:51.590286" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
+<msg time="2026-05-08T17:21:47.349682" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
 <arg>${password}</arg>
 <arg>${pwd}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-06T15:44:51.589263" elapsed="0.780109"/>
+<status status="PASS" start="2026-05-08T17:21:47.348969" elapsed="0.052895"/>
 </kw>
 <kw name="Maximize Browser Window" owner="SeleniumLibrary">
 <doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2026-05-06T15:44:52.369372" elapsed="0.100645"/>
+<status status="PASS" start="2026-05-08T17:21:47.402083" elapsed="0.034785"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-05-06T15:44:53.043189" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<msg time="2026-05-08T17:21:47.440495" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
 <arg>${SignIn}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-06T15:44:52.471039" elapsed="1.855071"/>
+<status status="PASS" start="2026-05-08T17:21:47.437561" elapsed="0.063657"/>
 </kw>
-<status status="PASS" start="2026-05-06T15:44:32.312390" elapsed="22.024726"/>
+<status status="PASS" start="2026-05-08T17:21:37.243606" elapsed="10.257862"/>
+</kw>
+<kw name="Auth creation" owner="Auth_Profile_UDK">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-05-08T17:21:47.502765" level="INFO">Clicking element '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]'.</msg>
+<msg time="2026-05-08T17:21:47.644394" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-05-08T17:21:47.645259" level="FAIL">InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5] because of the following error:
+SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]' is not a valid XPath expression.
+  (Session info: chrome=148.0.7778.97); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidselectorexception
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff65ca4d6d5+14ef5]
+	chromedriver!GetHandleVerifier [0x7ff65ca4d740+14f60]
+	chromedriver!(No symbol) [0x7ff65c79d59d]
+	chromedriver!(No symbol) [0x7ff65c7a5511]
+	chromedriver!(No symbol) [0x7ff65c7a85d5]
+	chromedriver!(No symbol) [0x7ff65c7a869f]
+	chromedriver!(No symbol) [0x7ff65c7f66be]
+	chromedriver!(No symbol) [0x7ff65c7f724c]
+	chromedriver!(No symbol) [0x7ff65c847997]
+	chromedriver!(No symbol) [0x7ff65c8444ff]
+	chromedriver!(No symbol) [0x7ff65c7e9608]
+	chromedriver!(No symbol) [0x7ff65c7ea4f3]
+	chromedriver!GetHandleVerifier [0x7ff65cd4b779+312f99]
+	chromedriver!GetHandleVerifier [0x7ff65cd45c8b+30d4ab]
+	chromedriver!GetHandleVerifier [0x7ff65cd69012+330832]
+	chromedriver!GetHandleVerifier [0x7ff65ca6a485+31ca5]
+	chromedriver!GetHandleVerifier [0x7ff65ca72e7c+3a69c]
+	chromedriver!GetHandleVerifier [0x7ff65ca56a74+1e294]
+	chromedriver!GetHandleVerifier [0x7ff65ca56c04+1e424]
+	chromedriver!GetHandleVerifier [0x7ff65ca3b327+2b47]
+	KERNEL32!BaseThreadInitThunk [0x7ff95822e8d7+17]
+	ntdll!RtlUserThreadStart [0x7ff958eec3fc+2c]
+</msg>
+<arg>${Config tab}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="FAIL" start="2026-05-08T17:21:47.502384" elapsed="0.216731">InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5] because of the following error:
+SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]' is not a valid XPath expression.
+  (Session info: chrome=148.0.7778.97); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidselectorexception
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff65ca4d6d5+14ef5]
+	chromedriver!GetHandleVerifier [0x7ff65ca4d740+14f60]
+	chromedriver!(No symbol) [0x7ff65c79d59d]
+	chromedriver!(No symbol) [0x7ff65c7a5511]
+	chromedriver!(No symbol) [0x7ff65c7a85d5]
+	chromedriver!(No symbol) [0x7ff65c7a869f]
+	chromedriver!(No symbol) [0x7ff65c7f66be]
+	chromedriver!(No symbol) [0x7ff65c7f724c]
+	chromedriver!(No symbol) [0x7ff65c847997]
+	chromedriver!(No symbol) [0x7ff65c8444ff]
+	chromedriver!(No symbol) [0x7ff65c7e9608]
+	chromedriver!(No symbol) [0x7ff65c7ea4f3]
+	chromedriver!GetHandleVerifier [0x7ff65cd4b779+312f99]
+	chromedriver!GetHandleVerifier [0x7ff65cd45c8b+30d4ab]
+	chromedriver!GetHandleVerifier [0x7ff65cd69012+330832]
+	chromedriver!GetHandleVerifier [0x7ff65ca6a485+31ca5]
+	chromedriver!GetHandleVerifier [0x7ff65ca72e7c+3a69c]
+	chromedriver!GetHandleVerifier [0x7ff65ca56a74+1e294]
+	chromedriver!GetHandleVerifier [0x7ff65ca56c04+1e424]
+	chromedriver!GetHandleVerifier [0x7ff65ca3b327+2b47]
+	KERNEL32!BaseThreadInitThunk [0x7ff95822e8d7+17]
+	ntdll!RtlUserThreadStart [0x7ff958eec3fc+2c]
+</status>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${config profile management}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-05-08T17:21:47.719359" elapsed="0.000215"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${Authorization profile}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-05-08T17:21:47.719690" elapsed="0.000126"/>
+</kw>
+<status status="FAIL" start="2026-05-08T17:21:47.501823" elapsed="0.218153">InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5] because of the following error:
+SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]' is not a valid XPath expression.
+  (Session info: chrome=148.0.7778.97); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidselectorexception
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff65ca4d6d5+14ef5]
+	chromedriver!GetHandleVerifier [0x7ff65ca4d740+14f60]
+	chromedriver!(No symbol) [0x7ff65c79d59d]
+	chromedriver!(No symbol) [0x7ff65c7a5511]
+	chromedriver!(No symbol) [0x7ff65c7a85d5]
+	chromedriver!(No symbol) [0x7ff65c7a869f]
+	chromedriver!(No symbol) [0x7ff65c7f66be]
+	chromedriver!(No symbol) [0x7ff65c7f724c]
+	chromedriver!(No symbol) [0x7ff65c847997]
+	chromedriver!(No symbol) [0x7ff65c8444ff]
+	chromedriver!(No symbol) [0x7ff65c7e9608]
+	chromedriver!(No symbol) [0x7ff65c7ea4f3]
+	chromedriver!GetHandleVerifier [0x7ff65cd4b779+312f99]
+	chromedriver!GetHandleVerifier [0x7ff65cd45c8b+30d4ab]
+	chromedriver!GetHandleVerifier [0x7ff65cd69012+330832]
+	chromedriver!GetHandleVerifier [0x7ff65ca6a485+31ca5]
+	chromedriver!GetHandleVerifier [0x7ff65ca72e7c+3a69c]
+	chromedriver!GetHandleVerifier [0x7ff65ca56a74+1e294]
+	chromedriver!GetHandleVerifier [0x7ff65ca56c04+1e424]
+	chromedriver!GetHandleVerifier [0x7ff65ca3b327+2b47]
+	KERNEL32!BaseThreadInitThunk [0x7ff95822e8d7+17]
+	ntdll!RtlUserThreadStart [0x7ff958eec3fc+2c]
+</status>
 </kw>
 <kw name="Logout" owner="Login_udk">
-<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
-<arg>${Profile Image}</arg>
-<arg>60s</arg>
-<doc>Waits until the element ``locator`` is enabled.</doc>
-<status status="PASS" start="2026-05-06T15:44:55.151826" elapsed="5.315500"/>
+<status status="NOT RUN" start="2026-05-08T17:21:47.720338" elapsed="0.000431"/>
 </kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-05-06T15:45:00.637262" level="INFO">Clicking element '//header//div[@style='display: inline-block; position: relative;']//span'.</msg>
-<arg>${Profile Image}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-06T15:45:00.473579" elapsed="1.112208"/>
-</kw>
-<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
-<arg>${Logout}</arg>
-<arg>60s</arg>
-<doc>Waits until the element ``locator`` is enabled.</doc>
-<status status="PASS" start="2026-05-06T15:45:01.586795" elapsed="0.226270"/>
-</kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-05-06T15:45:01.815880" level="INFO">Clicking element '//span[normalize-space()='Logout']'.</msg>
-<arg>${Logout}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-06T15:45:01.813065" elapsed="0.326068"/>
-</kw>
-<status status="PASS" start="2026-05-06T15:44:54.944302" elapsed="7.197459"/>
-</kw>
-<status status="PASS" start="2026-05-06T15:44:32.271422" elapsed="29.872896"/>
+<status status="FAIL" start="2026-05-08T17:21:37.240088" elapsed="10.480990">InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5] because of the following error:
+SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]' is not a valid XPath expression.
+  (Session info: chrome=148.0.7778.97); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidselectorexception
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff65ca4d6d5+14ef5]
+	chromedriver!GetHandleVerifier [0x7ff65ca4d740+14f60]
+	chromedriver!(No symbol) [0x7ff65c79d59d]
+	chromedriver!(No symbol) [0x7ff65c7a5511]
+	chromedriver!(No symbol) [0x7ff65c7a85d5]
+	chromedriver!(No symbol) [0x7ff65c7a869f]
+	chromedriver!(No symbol) [0x7ff65c7f66be]
+	chromedriver!(No symbol) [0x7ff65c7f724c]
+	chromedriver!(No symbol) [0x7ff65c847997]
+	chromedriver!(No symbol) [0x7ff65c8444ff]
+	chromedriver!(No symbol) [0x7ff65c7e9608]
+	chromedriver!(No symbol) [0x7ff65c7ea4f3]
+	chromedriver!GetHandleVerifier [0x7ff65cd4b779+312f99]
+	chromedriver!GetHandleVerifier [0x7ff65cd45c8b+30d4ab]
+	chromedriver!GetHandleVerifier [0x7ff65cd69012+330832]
+	chromedriver!GetHandleVerifier [0x7ff65ca6a485+31ca5]
+	chromedriver!GetHandleVerifier [0x7ff65ca72e7c+3a69c]
+	chromedriver!GetHandleVerifier [0x7ff65ca56a74+1e294]
+	chromedriver!GetHandleVerifier [0x7ff65ca56c04+1e424]
+	chromedriver!GetHandleVerifier [0x7ff65ca3b327+2b47]
+	KERNEL32!BaseThreadInitThunk [0x7ff95822e8d7+17]
+	ntdll!RtlUserThreadStart [0x7ff958eec3fc+2c]
+</status>
 </test>
-<status status="PASS" start="2026-05-06T15:44:31.338234" elapsed="44.773334"/>
+<status status="FAIL" start="2026-05-08T17:21:36.855385" elapsed="10.902719"/>
 </suite>
-<status status="PASS" start="2026-05-06T15:44:31.284599" elapsed="45.040399"/>
+<status status="FAIL" start="2026-05-08T17:21:36.842264" elapsed="10.929123"/>
 </suite>
-<status status="PASS" start="2026-05-06T15:44:30.941440" elapsed="45.421602"/>
+<status status="FAIL" start="2026-05-08T17:21:36.800203" elapsed="10.996302"/>
 </suite>
 <statistics>
 <total>
-<stat pass="1" fail="0" skip="0">All Tests</stat>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
 </total>
 <tag>
 </tag>
 <suite>
-<stat name="Diwa-Project-1" id="s1" pass="1" fail="0" skip="0">Diwa-Project-1</stat>
-<stat name="Test Suite" id="s1-s1" pass="1" fail="0" skip="0">Diwa-Project-1.Test Suite</stat>
-<stat name="Absa Profile creation" id="s1-s1-s1" pass="1" fail="0" skip="0">Diwa-Project-1.Test Suite.Absa Profile creation</stat>
+<stat name="Diwa-Project-1" id="s1" pass="0" fail="1" skip="0">Diwa-Project-1</stat>
+<stat name="Test Suite" id="s1-s1" pass="0" fail="1" skip="0">Diwa-Project-1.Test Suite</stat>
+<stat name="Absa Profile creation" id="s1-s1-s1" pass="0" fail="1" skip="0">Diwa-Project-1.Test Suite.Absa Profile creation</stat>
 </suite>
 </statistics>
 <errors>
