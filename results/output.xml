@@ -1,196 +1,217 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.14.4 on win32)" generated="2026-05-08T17:21:36.776198" rpa="false" schemaversion="5">
-<suite id="s1" name="Diwa-Project-1" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1">
-<suite id="s1-s1" name="Test Suite" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1\Test_Suite">
-<suite id="s1-s1-s1" name="Absa Profile creation" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project-1\Test_Suite\Absa_Profile_creation.robot">
+<robot generator="Robot 7.4.2 (Python 3.14.5 on win32)" generated="2026-06-08T15:55:40.028629" rpa="false" schemaversion="5">
+<suite id="s1" name="Diwa-Project" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project">
+<suite id="s1-s1" name="Test Suite" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project\Test_Suite">
+<suite id="s1-s1-s1" name="Absa Profile creation" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project\Test_Suite\Absa_Profile_creation.robot">
 <test id="s1-s1-s1-t1" name="Verify User Login" line="7">
 <kw name="Absa Login" owner="Login_udk">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-08T15:55:40.441531" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001E677DE5E80&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-08T15:55:40.437640" elapsed="0.004123"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-08T15:55:40.442139" elapsed="0.000831"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_experimental_option</arg>
+<arg>detach</arg>
+<arg>${True}</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-08T15:55:40.443137" elapsed="0.000419"/>
+</kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-05-08T17:21:37.246168" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<msg time="2026-06-08T15:55:40.444073" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
 <arg>${URL}</arg>
-<arg>browser=Chrome</arg>
-<arg>options=add_argument("--ignore-certificate-errors");add_experimental_option("detach", True)</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-05-08T17:21:37.245534" elapsed="6.940530"/>
+<status status="PASS" start="2026-06-08T15:55:40.443712" elapsed="1.914960"/>
 </kw>
 <kw name="Sleep" owner="BuiltIn">
-<msg time="2026-05-08T17:21:47.187636" level="INFO">Slept 3 seconds.</msg>
+<msg time="2026-06-08T15:55:45.365431" level="INFO">Slept 3 seconds.</msg>
 <arg>3s</arg>
 <doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2026-05-08T17:21:44.186596" elapsed="3.001444"/>
+<status status="PASS" start="2026-06-08T15:55:42.359206" elapsed="3.009167"/>
 </kw>
 <kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
 <arg>${username1}</arg>
 <arg>60s</arg>
 <doc>Waits until the element ``locator`` is enabled.</doc>
-<status status="PASS" start="2026-05-08T17:21:47.188346" elapsed="0.060796"/>
+<status status="PASS" start="2026-06-08T15:55:45.369115" elapsed="0.043769"/>
 </kw>
 <kw name="Set Focus To Element" owner="SeleniumLibrary">
 <arg>${username1}</arg>
 <doc>Sets the focus to the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-08T17:21:47.249365" elapsed="0.009939"/>
+<status status="PASS" start="2026-06-08T15:55:45.413224" elapsed="0.015836"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-05-08T17:21:47.262069" level="INFO">Typing text 'nikita' into text field '//input[@id='usernameUserInput']'.</msg>
+<msg time="2026-06-08T15:55:45.430386" level="INFO">Typing text 'DiwaMasterUser' into text field '//input[@id='usernameUserInput']'.</msg>
 <arg>${username1}</arg>
 <arg>${users}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-08T17:21:47.261117" elapsed="0.087564"/>
+<status status="PASS" start="2026-06-08T15:55:45.429469" elapsed="0.099246"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-05-08T17:21:47.349682" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
+<msg time="2026-06-08T15:55:45.530216" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
 <arg>${password}</arg>
 <arg>${pwd}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-08T17:21:47.348969" elapsed="0.052895"/>
+<status status="PASS" start="2026-06-08T15:55:45.529197" elapsed="0.188325"/>
 </kw>
 <kw name="Maximize Browser Window" owner="SeleniumLibrary">
 <doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2026-05-08T17:21:47.402083" elapsed="0.034785"/>
+<status status="PASS" start="2026-06-08T15:55:45.717828" elapsed="0.030368"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-05-08T17:21:47.440495" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<msg time="2026-06-08T15:55:45.749330" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
 <arg>${SignIn}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-08T17:21:47.437561" elapsed="0.063657"/>
+<status status="PASS" start="2026-06-08T15:55:45.748485" elapsed="0.077896"/>
 </kw>
-<status status="PASS" start="2026-05-08T17:21:37.243606" elapsed="10.257862"/>
+<status status="PASS" start="2026-06-08T15:55:40.435797" elapsed="5.391253"/>
 </kw>
 <kw name="Auth creation" owner="Auth_Profile_UDK">
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-05-08T17:21:47.502765" level="INFO">Clicking element '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]'.</msg>
-<msg time="2026-05-08T17:21:47.644394" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
-<msg time="2026-05-08T17:21:47.645259" level="FAIL">InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5] because of the following error:
-SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]' is not a valid XPath expression.
-  (Session info: chrome=148.0.7778.97); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidselectorexception
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-06-08T15:55:47.840752" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-15.png"&gt;&lt;img src="selenium-screenshot-15.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-06-08T15:55:47.841578" level="FAIL">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.
+Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.}
+  (Session info: chrome=148.0.7778.179)
 Stacktrace:
-	chromedriver!GetHandleVerifier [0x7ff65ca4d6d5+14ef5]
-	chromedriver!GetHandleVerifier [0x7ff65ca4d740+14f60]
-	chromedriver!(No symbol) [0x7ff65c79d59d]
-	chromedriver!(No symbol) [0x7ff65c7a5511]
-	chromedriver!(No symbol) [0x7ff65c7a85d5]
-	chromedriver!(No symbol) [0x7ff65c7a869f]
-	chromedriver!(No symbol) [0x7ff65c7f66be]
-	chromedriver!(No symbol) [0x7ff65c7f724c]
-	chromedriver!(No symbol) [0x7ff65c847997]
-	chromedriver!(No symbol) [0x7ff65c8444ff]
-	chromedriver!(No symbol) [0x7ff65c7e9608]
-	chromedriver!(No symbol) [0x7ff65c7ea4f3]
-	chromedriver!GetHandleVerifier [0x7ff65cd4b779+312f99]
-	chromedriver!GetHandleVerifier [0x7ff65cd45c8b+30d4ab]
-	chromedriver!GetHandleVerifier [0x7ff65cd69012+330832]
-	chromedriver!GetHandleVerifier [0x7ff65ca6a485+31ca5]
-	chromedriver!GetHandleVerifier [0x7ff65ca72e7c+3a69c]
-	chromedriver!GetHandleVerifier [0x7ff65ca56a74+1e294]
-	chromedriver!GetHandleVerifier [0x7ff65ca56c04+1e424]
-	chromedriver!GetHandleVerifier [0x7ff65ca3b327+2b47]
-	KERNEL32!BaseThreadInitThunk [0x7ff95822e8d7+17]
-	ntdll!RtlUserThreadStart [0x7ff958eec3fc+2c]
+	chromedriver!GetHandleVerifier [0x7ff7329a7de5+14895]
+	chromedriver!GetHandleVerifier [0x7ff7329a7e50+14900]
+	chromedriver!(No symbol) [0x7ff73270d5ad]
+	chromedriver!(No symbol) [0x7ff7327b5338]
+	chromedriver!(No symbol) [0x7ff732759df8]
+	chromedriver!(No symbol) [0x7ff73275ace3]
+	chromedriver!GetHandleVerifier [0x7ff732cbcc49+3296f9]
+	chromedriver!GetHandleVerifier [0x7ff732cb7375+323e25]
+	chromedriver!GetHandleVerifier [0x7ff732cdbc82+348732]
+	chromedriver!GetHandleVerifier [0x7ff7329c6045+32af5]
+	chromedriver!GetHandleVerifier [0x7ff7329cecec+3b79c]
+	chromedriver!GetHandleVerifier [0x7ff7329b1bc4+1e674]
+	chromedriver!GetHandleVerifier [0x7ff7329b1d54+1e804]
+	chromedriver!GetHandleVerifier [0x7ff7329960e7+2b97]
+	KERNEL32!BaseThreadInitThunk [0x7ffeb056e8d7+17]
+	ntdll!RtlUserThreadStart [0x7ffeb148c3fc+2c]
 </msg>
-<arg>${Config tab}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="FAIL" start="2026-05-08T17:21:47.502384" elapsed="0.216731">InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5] because of the following error:
-SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]' is not a valid XPath expression.
-  (Session info: chrome=148.0.7778.97); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidselectorexception
+<arg>xpath=//p[text()='Home']</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-06-08T15:55:45.831045" elapsed="2.035073">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.
+Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.}
+  (Session info: chrome=148.0.7778.179)
 Stacktrace:
-	chromedriver!GetHandleVerifier [0x7ff65ca4d6d5+14ef5]
-	chromedriver!GetHandleVerifier [0x7ff65ca4d740+14f60]
-	chromedriver!(No symbol) [0x7ff65c79d59d]
-	chromedriver!(No symbol) [0x7ff65c7a5511]
-	chromedriver!(No symbol) [0x7ff65c7a85d5]
-	chromedriver!(No symbol) [0x7ff65c7a869f]
-	chromedriver!(No symbol) [0x7ff65c7f66be]
-	chromedriver!(No symbol) [0x7ff65c7f724c]
-	chromedriver!(No symbol) [0x7ff65c847997]
-	chromedriver!(No symbol) [0x7ff65c8444ff]
-	chromedriver!(No symbol) [0x7ff65c7e9608]
-	chromedriver!(No symbol) [0x7ff65c7ea4f3]
-	chromedriver!GetHandleVerifier [0x7ff65cd4b779+312f99]
-	chromedriver!GetHandleVerifier [0x7ff65cd45c8b+30d4ab]
-	chromedriver!GetHandleVerifier [0x7ff65cd69012+330832]
-	chromedriver!GetHandleVerifier [0x7ff65ca6a485+31ca5]
-	chromedriver!GetHandleVerifier [0x7ff65ca72e7c+3a69c]
-	chromedriver!GetHandleVerifier [0x7ff65ca56a74+1e294]
-	chromedriver!GetHandleVerifier [0x7ff65ca56c04+1e424]
-	chromedriver!GetHandleVerifier [0x7ff65ca3b327+2b47]
-	KERNEL32!BaseThreadInitThunk [0x7ff95822e8d7+17]
-	ntdll!RtlUserThreadStart [0x7ff958eec3fc+2c]
+	chromedriver!GetHandleVerifier [0x7ff7329a7de5+14895]
+	chromedriver!GetHandleVerifier [0x7ff7329a7e50+14900]
+	chromedriver!(No symbol) [0x7ff73270d5ad]
+	chromedriver!(No symbol) [0x7ff7327b5338]
+	chromedriver!(No symbol) [0x7ff732759df8]
+	chromedriver!(No symbol) [0x7ff73275ace3]
+	chromedriver!GetHandleVerifier [0x7ff732cbcc49+3296f9]
+	chromedriver!GetHandleVerifier [0x7ff732cb7375+323e25]
+	chromedriver!GetHandleVerifier [0x7ff732cdbc82+348732]
+	chromedriver!GetHandleVerifier [0x7ff7329c6045+32af5]
+	chromedriver!GetHandleVerifier [0x7ff7329cecec+3b79c]
+	chromedriver!GetHandleVerifier [0x7ff7329b1bc4+1e674]
+	chromedriver!GetHandleVerifier [0x7ff7329b1d54+1e804]
+	chromedriver!GetHandleVerifier [0x7ff7329960e7+2b97]
+	KERNEL32!BaseThreadInitThunk [0x7ffeb056e8d7+17]
+	ntdll!RtlUserThreadStart [0x7ffeb148c3fc+2c]
 </status>
 </kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<arg>${config profile management}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="NOT RUN" start="2026-05-08T17:21:47.719359" elapsed="0.000215"/>
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<var>@{elements}</var>
+<arg>${MENU_ITEMS}</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="NOT RUN" start="2026-06-08T15:55:47.866470" elapsed="0.000395"/>
 </kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<arg>${Authorization profile}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="NOT RUN" start="2026-05-08T17:21:47.719690" elapsed="0.000126"/>
+<for flavor="IN">
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${text}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-06-08T15:55:47.867974" elapsed="0.000261"/>
 </kw>
-<status status="FAIL" start="2026-05-08T17:21:47.501823" elapsed="0.218153">InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5] because of the following error:
-SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]' is not a valid XPath expression.
-  (Session info: chrome=148.0.7778.97); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidselectorexception
+<if>
+<branch type="IF" condition="'${text}' != ''">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${text}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-06-08T15:55:47.868825" elapsed="0.000244"/>
+</kw>
+<status status="NOT RUN" start="2026-06-08T15:55:47.868449" elapsed="0.000783"/>
+</branch>
+<status status="NOT RUN" start="2026-06-08T15:55:47.868404" elapsed="0.000910"/>
+</if>
+<var name="${element}"/>
+<status status="NOT RUN" start="2026-06-08T15:55:47.867561" elapsed="0.001790"/>
+</iter>
+<var>${element}</var>
+<value>@{elements}</value>
+<status status="NOT RUN" start="2026-06-08T15:55:47.867071" elapsed="0.002350"/>
+</for>
+<status status="FAIL" start="2026-06-08T15:55:45.828516" elapsed="2.041109">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.
+Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.}
+  (Session info: chrome=148.0.7778.179)
 Stacktrace:
-	chromedriver!GetHandleVerifier [0x7ff65ca4d6d5+14ef5]
-	chromedriver!GetHandleVerifier [0x7ff65ca4d740+14f60]
-	chromedriver!(No symbol) [0x7ff65c79d59d]
-	chromedriver!(No symbol) [0x7ff65c7a5511]
-	chromedriver!(No symbol) [0x7ff65c7a85d5]
-	chromedriver!(No symbol) [0x7ff65c7a869f]
-	chromedriver!(No symbol) [0x7ff65c7f66be]
-	chromedriver!(No symbol) [0x7ff65c7f724c]
-	chromedriver!(No symbol) [0x7ff65c847997]
-	chromedriver!(No symbol) [0x7ff65c8444ff]
-	chromedriver!(No symbol) [0x7ff65c7e9608]
-	chromedriver!(No symbol) [0x7ff65c7ea4f3]
-	chromedriver!GetHandleVerifier [0x7ff65cd4b779+312f99]
-	chromedriver!GetHandleVerifier [0x7ff65cd45c8b+30d4ab]
-	chromedriver!GetHandleVerifier [0x7ff65cd69012+330832]
-	chromedriver!GetHandleVerifier [0x7ff65ca6a485+31ca5]
-	chromedriver!GetHandleVerifier [0x7ff65ca72e7c+3a69c]
-	chromedriver!GetHandleVerifier [0x7ff65ca56a74+1e294]
-	chromedriver!GetHandleVerifier [0x7ff65ca56c04+1e424]
-	chromedriver!GetHandleVerifier [0x7ff65ca3b327+2b47]
-	KERNEL32!BaseThreadInitThunk [0x7ff95822e8d7+17]
-	ntdll!RtlUserThreadStart [0x7ff958eec3fc+2c]
+	chromedriver!GetHandleVerifier [0x7ff7329a7de5+14895]
+	chromedriver!GetHandleVerifier [0x7ff7329a7e50+14900]
+	chromedriver!(No symbol) [0x7ff73270d5ad]
+	chromedriver!(No symbol) [0x7ff7327b5338]
+	chromedriver!(No symbol) [0x7ff732759df8]
+	chromedriver!(No symbol) [0x7ff73275ace3]
+	chromedriver!GetHandleVerifier [0x7ff732cbcc49+3296f9]
+	chromedriver!GetHandleVerifier [0x7ff732cb7375+323e25]
+	chromedriver!GetHandleVerifier [0x7ff732cdbc82+348732]
+	chromedriver!GetHandleVerifier [0x7ff7329c6045+32af5]
+	chromedriver!GetHandleVerifier [0x7ff7329cecec+3b79c]
+	chromedriver!GetHandleVerifier [0x7ff7329b1bc4+1e674]
+	chromedriver!GetHandleVerifier [0x7ff7329b1d54+1e804]
+	chromedriver!GetHandleVerifier [0x7ff7329960e7+2b97]
+	KERNEL32!BaseThreadInitThunk [0x7ffeb056e8d7+17]
+	ntdll!RtlUserThreadStart [0x7ffeb148c3fc+2c]
 </status>
 </kw>
 <kw name="Logout" owner="Login_udk">
-<status status="NOT RUN" start="2026-05-08T17:21:47.720338" elapsed="0.000431"/>
+<status status="NOT RUN" start="2026-06-08T15:55:47.870147" elapsed="0.000366"/>
 </kw>
-<status status="FAIL" start="2026-05-08T17:21:37.240088" elapsed="10.480990">InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5] because of the following error:
-SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//a[@href='/config'](//*[name()='svg'][@class='MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-vubbuv'])[5]' is not a valid XPath expression.
-  (Session info: chrome=148.0.7778.97); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidselectorexception
+<status status="FAIL" start="2026-06-08T15:55:40.431351" elapsed="7.439560">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.
+Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.}
+  (Session info: chrome=148.0.7778.179)
 Stacktrace:
-	chromedriver!GetHandleVerifier [0x7ff65ca4d6d5+14ef5]
-	chromedriver!GetHandleVerifier [0x7ff65ca4d740+14f60]
-	chromedriver!(No symbol) [0x7ff65c79d59d]
-	chromedriver!(No symbol) [0x7ff65c7a5511]
-	chromedriver!(No symbol) [0x7ff65c7a85d5]
-	chromedriver!(No symbol) [0x7ff65c7a869f]
-	chromedriver!(No symbol) [0x7ff65c7f66be]
-	chromedriver!(No symbol) [0x7ff65c7f724c]
-	chromedriver!(No symbol) [0x7ff65c847997]
-	chromedriver!(No symbol) [0x7ff65c8444ff]
-	chromedriver!(No symbol) [0x7ff65c7e9608]
-	chromedriver!(No symbol) [0x7ff65c7ea4f3]
-	chromedriver!GetHandleVerifier [0x7ff65cd4b779+312f99]
-	chromedriver!GetHandleVerifier [0x7ff65cd45c8b+30d4ab]
-	chromedriver!GetHandleVerifier [0x7ff65cd69012+330832]
-	chromedriver!GetHandleVerifier [0x7ff65ca6a485+31ca5]
-	chromedriver!GetHandleVerifier [0x7ff65ca72e7c+3a69c]
-	chromedriver!GetHandleVerifier [0x7ff65ca56a74+1e294]
-	chromedriver!GetHandleVerifier [0x7ff65ca56c04+1e424]
-	chromedriver!GetHandleVerifier [0x7ff65ca3b327+2b47]
-	KERNEL32!BaseThreadInitThunk [0x7ff95822e8d7+17]
-	ntdll!RtlUserThreadStart [0x7ff958eec3fc+2c]
+	chromedriver!GetHandleVerifier [0x7ff7329a7de5+14895]
+	chromedriver!GetHandleVerifier [0x7ff7329a7e50+14900]
+	chromedriver!(No symbol) [0x7ff73270d5ad]
+	chromedriver!(No symbol) [0x7ff7327b5338]
+	chromedriver!(No symbol) [0x7ff732759df8]
+	chromedriver!(No symbol) [0x7ff73275ace3]
+	chromedriver!GetHandleVerifier [0x7ff732cbcc49+3296f9]
+	chromedriver!GetHandleVerifier [0x7ff732cb7375+323e25]
+	chromedriver!GetHandleVerifier [0x7ff732cdbc82+348732]
+	chromedriver!GetHandleVerifier [0x7ff7329c6045+32af5]
+	chromedriver!GetHandleVerifier [0x7ff7329cecec+3b79c]
+	chromedriver!GetHandleVerifier [0x7ff7329b1bc4+1e674]
+	chromedriver!GetHandleVerifier [0x7ff7329b1d54+1e804]
+	chromedriver!GetHandleVerifier [0x7ff7329960e7+2b97]
+	KERNEL32!BaseThreadInitThunk [0x7ffeb056e8d7+17]
+	ntdll!RtlUserThreadStart [0x7ffeb148c3fc+2c]
 </status>
 </test>
-<status status="FAIL" start="2026-05-08T17:21:36.855385" elapsed="10.902719"/>
+<status status="FAIL" start="2026-06-08T15:55:40.091015" elapsed="7.793431"/>
 </suite>
-<status status="FAIL" start="2026-05-08T17:21:36.842264" elapsed="10.929123"/>
+<status status="FAIL" start="2026-06-08T15:55:40.082352" elapsed="7.807046"/>
 </suite>
-<status status="FAIL" start="2026-05-08T17:21:36.800203" elapsed="10.996302"/>
+<status status="FAIL" start="2026-06-08T15:55:40.038522" elapsed="7.855031"/>
 </suite>
 <statistics>
 <total>
@@ -199,9 +220,9 @@ Stacktrace:
 <tag>
 </tag>
 <suite>
-<stat name="Diwa-Project-1" id="s1" pass="0" fail="1" skip="0">Diwa-Project-1</stat>
-<stat name="Test Suite" id="s1-s1" pass="0" fail="1" skip="0">Diwa-Project-1.Test Suite</stat>
-<stat name="Absa Profile creation" id="s1-s1-s1" pass="0" fail="1" skip="0">Diwa-Project-1.Test Suite.Absa Profile creation</stat>
+<stat name="Diwa-Project" id="s1" pass="0" fail="1" skip="0">Diwa-Project</stat>
+<stat name="Test Suite" id="s1-s1" pass="0" fail="1" skip="0">Diwa-Project.Test Suite</stat>
+<stat name="Absa Profile creation" id="s1-s1-s1" pass="0" fail="1" skip="0">Diwa-Project.Test Suite.Absa Profile creation</stat>
 </suite>
 </statistics>
 <errors>
