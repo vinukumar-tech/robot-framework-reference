@@ -1,228 +1,982 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.14.5 on win32)" generated="2026-06-08T15:55:40.028629" rpa="false" schemaversion="5">
+<robot generator="Robot 7.4.2 (Python 3.14.5 on win32)" generated="2026-06-15T16:18:11.774987" rpa="false" schemaversion="5">
 <suite id="s1" name="Diwa-Project" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project">
 <suite id="s1-s1" name="Test Suite" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project\Test_Suite">
 <suite id="s1-s1-s1" name="Absa Profile creation" source="C:\Users\kumarvu\OneDrive - Tecnotree\Documents\RF Automation Scripts\diwa-project\Test_Suite\Absa_Profile_creation.robot">
-<test id="s1-s1-s1-t1" name="Verify User Login" line="7">
-<kw name="Absa Login" owner="Login_udk">
+<test id="s1-s1-s1-t1" name="TC01 - Valid Login" line="14">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-06-08T15:55:40.441531" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001E677DE5E80&gt;</msg>
+<msg time="2026-06-15T16:18:12.140214" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE8EC2F0&gt;</msg>
 <var>${chrome_options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys, selenium.webdriver</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-06-08T15:55:40.437640" elapsed="0.004123"/>
+<status status="PASS" start="2026-06-15T16:18:12.136933" elapsed="0.003663"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${chrome_options}</arg>
 <arg>add_argument</arg>
 <arg>--ignore-certificate-errors</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-06-08T15:55:40.442139" elapsed="0.000831"/>
-</kw>
-<kw name="Call Method" owner="BuiltIn">
-<arg>${chrome_options}</arg>
-<arg>add_experimental_option</arg>
-<arg>detach</arg>
-<arg>${True}</arg>
-<doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-06-08T15:55:40.443137" elapsed="0.000419"/>
+<status status="PASS" start="2026-06-15T16:18:12.140863" elapsed="0.000738"/>
 </kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-06-08T15:55:40.444073" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<msg time="2026-06-15T16:18:12.142611" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
 <arg>${URL}</arg>
 <arg>Chrome</arg>
 <arg>options=${chrome_options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-06-08T15:55:40.443712" elapsed="1.914960"/>
+<status status="PASS" start="2026-06-15T16:18:12.141891" elapsed="2.445738"/>
 </kw>
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2026-06-08T15:55:45.365431" level="INFO">Slept 3 seconds.</msg>
-<arg>3s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2026-06-08T15:55:42.359206" elapsed="3.009167"/>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:18:14.588129" elapsed="0.381213"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:12.135434" elapsed="2.834383"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:14.972115" level="INFO">Launching application</msg>
+<arg>Launching application</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:14.970669" elapsed="0.002016"/>
+</kw>
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:14.978433" level="INFO">Opening url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:14.977362" elapsed="0.491487"/>
 </kw>
 <kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
 <arg>${username1}</arg>
 <arg>60s</arg>
 <doc>Waits until the element ``locator`` is enabled.</doc>
-<status status="PASS" start="2026-06-08T15:55:45.369115" elapsed="0.043769"/>
-</kw>
-<kw name="Set Focus To Element" owner="SeleniumLibrary">
-<arg>${username1}</arg>
-<doc>Sets the focus to the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-06-08T15:55:45.413224" elapsed="0.015836"/>
+<status status="PASS" start="2026-06-15T16:18:15.469126" elapsed="0.076509"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-06-08T15:55:45.430386" level="INFO">Typing text 'DiwaMasterUser' into text field '//input[@id='usernameUserInput']'.</msg>
+<msg time="2026-06-15T16:18:15.546488" level="INFO">Typing text 'diwaMasterUser' into text field '//input[@id='usernameUserInput']'.</msg>
 <arg>${username1}</arg>
-<arg>${users}</arg>
+<arg>${user}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-06-08T15:55:45.429469" elapsed="0.099246"/>
+<status status="PASS" start="2026-06-15T16:18:15.545896" elapsed="0.103940"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-06-08T15:55:45.530216" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
+<msg time="2026-06-15T16:18:15.650751" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
 <arg>${password}</arg>
-<arg>${pwd}</arg>
+<arg>${pass}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-06-08T15:55:45.529197" elapsed="0.188325"/>
+<status status="PASS" start="2026-06-15T16:18:15.650127" elapsed="0.078565"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:15.729623" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:15.729088" elapsed="0.070823"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<status status="PASS" start="2026-06-15T16:18:14.973920" elapsed="0.826196"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:15.801039" level="INFO">Login successful</msg>
+<arg>Login successful</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:15.800408" elapsed="0.001077"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Home</arg>
+<arg>30s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-15T16:18:15.801875" elapsed="1.674024"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:18:17.476513" elapsed="2.294683"/>
+</kw>
+<doc>Verify user can login with valid credentials</doc>
+<tag>Login</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:18:12.132020" elapsed="7.639530"/>
+</test>
+<test id="s1-s1-s1-t2" name="TC02 - Invalid Username" line="22">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:18:19.782140" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE92D590&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:18:19.781252" elapsed="0.001225"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:18:19.782652" elapsed="0.000414"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:19.783535" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:19.783218" elapsed="2.111217"/>
 </kw>
 <kw name="Maximize Browser Window" owner="SeleniumLibrary">
 <doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2026-06-08T15:55:45.717828" elapsed="0.030368"/>
+<status status="PASS" start="2026-06-15T16:18:21.894735" elapsed="0.315054"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:19.780856" elapsed="2.429284"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:22.211795" level="INFO">Testing invalid username</msg>
+<arg>Testing invalid username</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:22.211075" elapsed="0.001265"/>
+</kw>
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:22.217970" level="INFO">Opening url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:22.216391" elapsed="0.319478"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:22.539250" elapsed="0.218127"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:22.759311" level="INFO">Typing text 'wronguser' into text field '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:22.757767" elapsed="0.143813"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:22.902722" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:22.901963" elapsed="0.093029"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-06-08T15:55:45.749330" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<msg time="2026-06-15T16:18:22.995814" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
 <arg>${SignIn}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-06-08T15:55:45.748485" elapsed="0.077896"/>
+<status status="PASS" start="2026-06-15T16:18:22.995243" elapsed="0.080600"/>
 </kw>
-<status status="PASS" start="2026-06-08T15:55:40.435797" elapsed="5.391253"/>
+<arg>wronguser</arg>
+<arg>${VALID_PASSWORD}</arg>
+<status status="PASS" start="2026-06-15T16:18:22.214415" elapsed="0.861859"/>
 </kw>
-<kw name="Auth creation" owner="Auth_Profile_UDK">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<msg time="2026-06-08T15:55:47.840752" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-15.png"&gt;&lt;img src="selenium-screenshot-15.png" width="800px"&gt;&lt;/a&gt;</msg>
-<msg time="2026-06-08T15:55:47.841578" level="FAIL">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.
-Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.}
-  (Session info: chrome=148.0.7778.179)
-Stacktrace:
-	chromedriver!GetHandleVerifier [0x7ff7329a7de5+14895]
-	chromedriver!GetHandleVerifier [0x7ff7329a7e50+14900]
-	chromedriver!(No symbol) [0x7ff73270d5ad]
-	chromedriver!(No symbol) [0x7ff7327b5338]
-	chromedriver!(No symbol) [0x7ff732759df8]
-	chromedriver!(No symbol) [0x7ff73275ace3]
-	chromedriver!GetHandleVerifier [0x7ff732cbcc49+3296f9]
-	chromedriver!GetHandleVerifier [0x7ff732cb7375+323e25]
-	chromedriver!GetHandleVerifier [0x7ff732cdbc82+348732]
-	chromedriver!GetHandleVerifier [0x7ff7329c6045+32af5]
-	chromedriver!GetHandleVerifier [0x7ff7329cecec+3b79c]
-	chromedriver!GetHandleVerifier [0x7ff7329b1bc4+1e674]
-	chromedriver!GetHandleVerifier [0x7ff7329b1d54+1e804]
-	chromedriver!GetHandleVerifier [0x7ff7329960e7+2b97]
-	KERNEL32!BaseThreadInitThunk [0x7ffeb056e8d7+17]
-	ntdll!RtlUserThreadStart [0x7ffeb148c3fc+2c]
-</msg>
-<arg>xpath=//p[text()='Home']</arg>
-<arg>30s</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="FAIL" start="2026-06-08T15:55:45.831045" elapsed="2.035073">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.
-Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.}
-  (Session info: chrome=148.0.7778.179)
-Stacktrace:
-	chromedriver!GetHandleVerifier [0x7ff7329a7de5+14895]
-	chromedriver!GetHandleVerifier [0x7ff7329a7e50+14900]
-	chromedriver!(No symbol) [0x7ff73270d5ad]
-	chromedriver!(No symbol) [0x7ff7327b5338]
-	chromedriver!(No symbol) [0x7ff732759df8]
-	chromedriver!(No symbol) [0x7ff73275ace3]
-	chromedriver!GetHandleVerifier [0x7ff732cbcc49+3296f9]
-	chromedriver!GetHandleVerifier [0x7ff732cb7375+323e25]
-	chromedriver!GetHandleVerifier [0x7ff732cdbc82+348732]
-	chromedriver!GetHandleVerifier [0x7ff7329c6045+32af5]
-	chromedriver!GetHandleVerifier [0x7ff7329cecec+3b79c]
-	chromedriver!GetHandleVerifier [0x7ff7329b1bc4+1e674]
-	chromedriver!GetHandleVerifier [0x7ff7329b1d54+1e804]
-	chromedriver!GetHandleVerifier [0x7ff7329960e7+2b97]
-	KERNEL32!BaseThreadInitThunk [0x7ffeb056e8d7+17]
-	ntdll!RtlUserThreadStart [0x7ffeb148c3fc+2c]
-</status>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:23.285206" level="INFO">Current page contains text 'Invalid'.</msg>
+<arg>Invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-06-15T16:18:23.079162" elapsed="0.206445"/>
 </kw>
-<kw name="Get WebElements" owner="SeleniumLibrary">
-<var>@{elements}</var>
-<arg>${MENU_ITEMS}</arg>
-<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
-<status status="NOT RUN" start="2026-06-08T15:55:47.866470" elapsed="0.000395"/>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:18:23.286805" elapsed="2.345818"/>
 </kw>
-<for flavor="IN">
-<iter>
-<kw name="Get Text" owner="SeleniumLibrary">
-<var>${text}</var>
-<arg>${element}</arg>
-<doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="NOT RUN" start="2026-06-08T15:55:47.867974" elapsed="0.000261"/>
+<doc>Verify user cannot login with invalid username</doc>
+<tag>Login</tag>
+<tag>Negative</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:18:19.777439" elapsed="5.855654"/>
+</test>
+<test id="s1-s1-s1-t3" name="TC03 - Invalid Password" line="29">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:18:25.643617" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE80E710&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:18:25.643121" elapsed="0.000645"/>
 </kw>
-<if>
-<branch type="IF" condition="'${text}' != ''">
-<kw name="Log To Console" owner="BuiltIn">
-<arg>${text}</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="NOT RUN" start="2026-06-08T15:55:47.868825" elapsed="0.000244"/>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:18:25.643965" elapsed="0.000368"/>
 </kw>
-<status status="NOT RUN" start="2026-06-08T15:55:47.868449" elapsed="0.000783"/>
-</branch>
-<status status="NOT RUN" start="2026-06-08T15:55:47.868404" elapsed="0.000910"/>
-</if>
-<var name="${element}"/>
-<status status="NOT RUN" start="2026-06-08T15:55:47.867561" elapsed="0.001790"/>
-</iter>
-<var>${element}</var>
-<value>@{elements}</value>
-<status status="NOT RUN" start="2026-06-08T15:55:47.867071" elapsed="0.002350"/>
-</for>
-<status status="FAIL" start="2026-06-08T15:55:45.828516" elapsed="2.041109">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.
-Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.}
-  (Session info: chrome=148.0.7778.179)
-Stacktrace:
-	chromedriver!GetHandleVerifier [0x7ff7329a7de5+14895]
-	chromedriver!GetHandleVerifier [0x7ff7329a7e50+14900]
-	chromedriver!(No symbol) [0x7ff73270d5ad]
-	chromedriver!(No symbol) [0x7ff7327b5338]
-	chromedriver!(No symbol) [0x7ff732759df8]
-	chromedriver!(No symbol) [0x7ff73275ace3]
-	chromedriver!GetHandleVerifier [0x7ff732cbcc49+3296f9]
-	chromedriver!GetHandleVerifier [0x7ff732cb7375+323e25]
-	chromedriver!GetHandleVerifier [0x7ff732cdbc82+348732]
-	chromedriver!GetHandleVerifier [0x7ff7329c6045+32af5]
-	chromedriver!GetHandleVerifier [0x7ff7329cecec+3b79c]
-	chromedriver!GetHandleVerifier [0x7ff7329b1bc4+1e674]
-	chromedriver!GetHandleVerifier [0x7ff7329b1d54+1e804]
-	chromedriver!GetHandleVerifier [0x7ff7329960e7+2b97]
-	KERNEL32!BaseThreadInitThunk [0x7ffeb056e8d7+17]
-	ntdll!RtlUserThreadStart [0x7ffeb148c3fc+2c]
-</status>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:25.644783" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:25.644478" elapsed="2.054705"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:18:27.699939" elapsed="0.300718"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:25.642692" elapsed="2.358150"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:28.010908" level="INFO">Testing invalid password</msg>
+<arg>Testing invalid password</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:28.007670" elapsed="0.006119"/>
+</kw>
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:28.015884" level="INFO">Opening url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:28.015549" elapsed="0.031750"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:28.074883" elapsed="0.342383"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:28.418047" level="INFO">Typing text 'diwaMasterUser' into text field '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:28.417510" elapsed="0.154379"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:28.575211" level="INFO">Typing text 'wrongpwd' into text field '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:28.572269" elapsed="0.109103"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:28.682089" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:28.681621" elapsed="0.065177"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>wrongpwd</arg>
+<status status="PASS" start="2026-06-15T16:18:28.014784" elapsed="0.732205"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:28.930123" level="INFO">Current page contains text 'Invalid'.</msg>
+<arg>Invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-06-15T16:18:28.747282" elapsed="0.184040"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:18:28.934150" elapsed="2.270836"/>
+</kw>
+<doc>Verify user cannot login with invalid password</doc>
+<tag>Login</tag>
+<tag>Negative</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:18:25.638789" elapsed="5.566689"/>
+</test>
+<test id="s1-s1-s1-t4" name="TC04 - Invalid Username And Password" line="36">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:18:31.215317" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE894D60&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:18:31.214820" elapsed="0.000666"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:18:31.215643" elapsed="0.000362"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:31.216496" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:31.216136" elapsed="2.020360"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:18:33.236872" elapsed="0.321870"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:31.214422" elapsed="2.344582"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:33.560163" level="INFO">Testing invalid username and password</msg>
+<arg>Testing invalid username and password</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:33.559536" elapsed="0.001128"/>
+</kw>
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:33.565104" level="INFO">Opening url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:33.564595" elapsed="0.417872"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:33.982758" elapsed="0.038522"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:34.022339" level="INFO">Typing text 'wronguser' into text field '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:34.021747" elapsed="0.092904"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:34.115423" level="INFO">Typing text 'wrongpwd' into text field '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:34.114908" elapsed="0.080928"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:34.196623" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:34.196083" elapsed="0.061340"/>
+</kw>
+<arg>wronguser</arg>
+<arg>wrongpwd</arg>
+<status status="PASS" start="2026-06-15T16:18:33.561115" elapsed="0.697526"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:34.444278" level="INFO">Current page contains text 'Invalid'.</msg>
+<arg>Invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-06-15T16:18:34.259234" elapsed="0.185365"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:18:34.445253" elapsed="2.287018"/>
+</kw>
+<doc>Verify user cannot login with invalid username and password</doc>
+<tag>Login</tag>
+<tag>Negative</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:18:31.211107" elapsed="5.521827"/>
+</test>
+<test id="s1-s1-s1-t5" name="TC05 - Blank Username" line="43">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:18:36.745250" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE897230&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:18:36.744716" elapsed="0.000702"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:18:36.745580" elapsed="0.000382"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:36.746429" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:36.746114" elapsed="2.531086"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:18:39.277614" elapsed="0.343218"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:36.744222" elapsed="2.878584"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:39.624541" level="INFO">Testing blank username</msg>
+<arg>Testing blank username</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:39.623507" elapsed="0.001518"/>
+</kw>
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:39.629566" level="INFO">Opening url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:39.627064" elapsed="0.025513"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:39.676555" elapsed="0.429803"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:40.107977" level="INFO">Typing text '' into text field '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:40.106692" elapsed="0.089120"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:40.196600" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:40.196058" elapsed="0.101957"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:40.298897" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:40.298302" elapsed="0.069241"/>
+</kw>
+<arg>${EMPTY}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<status status="PASS" start="2026-06-15T16:18:39.625596" elapsed="0.742137"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:40.387613" level="INFO">Current page contains element '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-06-15T16:18:40.368029" elapsed="0.020253"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:18:40.389268" elapsed="2.480882"/>
+</kw>
+<doc>Verify user cannot login with blank username</doc>
+<tag>Login</tag>
+<tag>Negative</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:18:36.739252" elapsed="6.131234"/>
+</test>
+<test id="s1-s1-s1-t6" name="TC06 - Blank Password" line="50">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:18:42.878964" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE8A20F0&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:18:42.878460" elapsed="0.000741"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:18:42.879366" elapsed="0.000346"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:42.880129" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:42.879846" elapsed="2.000707"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:18:44.880858" elapsed="0.296540"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:42.878064" elapsed="2.299745"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:45.179127" level="INFO">Testing blank password</msg>
+<arg>Testing blank password</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:45.178587" elapsed="0.001278"/>
+</kw>
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:45.185545" level="INFO">Opening url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:45.184587" elapsed="0.365089"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:45.550151" elapsed="0.059525"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:45.610481" level="INFO">Typing text 'diwaMasterUser' into text field '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:45.609925" elapsed="0.083624"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:45.694923" level="INFO">Typing text '' into text field '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:45.694088" elapsed="0.067723"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:45.762611" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:45.762071" elapsed="0.053504"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${EMPTY}</arg>
+<status status="PASS" start="2026-06-15T16:18:45.183560" elapsed="0.632304"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:45.826546" level="INFO">Current page contains element '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-06-15T16:18:45.816257" elapsed="0.010531"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:18:45.827288" elapsed="2.224627"/>
+</kw>
+<doc>Verify user cannot login with blank password</doc>
+<tag>Login</tag>
+<tag>Negative</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:18:42.875021" elapsed="5.177523"/>
+</test>
+<test id="s1-s1-s1-t7" name="TC07 - Blank Username And Password" line="57">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:18:48.061234" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE8BB8A0&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:18:48.060734" elapsed="0.000716"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:18:48.061610" elapsed="0.000352"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:48.065393" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:48.062095" elapsed="2.130549"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:18:50.192900" elapsed="0.315881"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:48.060343" elapsed="2.448656"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:50.511193" level="INFO">Testing blank username and password</msg>
+<arg>Testing blank username and password</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:50.510560" elapsed="0.001112"/>
+</kw>
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:50.525667" level="INFO">Opening url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:50.521185" elapsed="0.043585"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:50.587300" elapsed="0.379303"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:50.967435" level="INFO">Typing text '' into text field '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:50.966853" elapsed="0.095151"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:51.062802" level="INFO">Typing text '' into text field '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:51.062255" elapsed="0.067666"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:51.130711" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:51.130171" elapsed="0.062594"/>
+</kw>
+<arg>${EMPTY}</arg>
+<arg>${EMPTY}</arg>
+<status status="PASS" start="2026-06-15T16:18:50.513119" elapsed="0.679920"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:51.199368" level="INFO">Current page contains element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-06-15T16:18:51.193530" elapsed="0.006067"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:18:51.200100" elapsed="2.262478"/>
+</kw>
+<doc>Verify user cannot login with blank username and password</doc>
+<tag>Login</tag>
+<tag>Negative</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:18:48.057364" elapsed="5.405556"/>
+</test>
+<test id="s1-s1-s1-t8" name="TC08 - Verify Logout" line="64">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:18:53.474343" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE8BA250&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:18:53.473786" elapsed="0.000737"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:18:53.474674" elapsed="0.000413"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:53.475645" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:53.475226" elapsed="1.714103"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:18:55.193289" elapsed="0.651336"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:53.473262" elapsed="2.371555"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-15T16:18:55.845705" level="INFO">Testing logout functionality</msg>
+<arg>Testing logout functionality</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-15T16:18:55.845144" elapsed="0.000758"/>
+</kw>
+<kw name="Absa Login" owner="Login_udk">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:55.858734" level="INFO">Opening url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:18:55.851256" elapsed="0.044948"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:55.896537" elapsed="0.426925"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:56.325248" level="INFO">Typing text 'diwaMasterUser' into text field '//input[@id='usernameUserInput']'.</msg>
+<arg>${username1}</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:56.324188" elapsed="0.098064"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:56.423468" level="INFO">Typing text 'Tecnotree#5' into text field '//input[@id='password']'.</msg>
+<arg>${password}</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:56.422528" elapsed="0.141711"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:56.565060" level="INFO">Clicking element '//button[@id='sign-in-button']'.</msg>
+<arg>${SignIn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:56.564516" elapsed="0.079025"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<status status="PASS" start="2026-06-15T16:18:55.847702" elapsed="0.796083"/>
 </kw>
 <kw name="Logout" owner="Login_udk">
-<status status="NOT RUN" start="2026-06-08T15:55:47.870147" elapsed="0.000366"/>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${Profile Image}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:56.644711" elapsed="1.346445"/>
 </kw>
-<status status="FAIL" start="2026-06-08T15:55:40.431351" elapsed="7.439560">UnexpectedAlertPresentException: Alert Text: Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.
-Message: unexpected alert open: {Alert text : Maximum simultaneous login limit reached. Allowed: 3, Current active sessions: 6. Please logout from other sessions.}
-  (Session info: chrome=148.0.7778.179)
-Stacktrace:
-	chromedriver!GetHandleVerifier [0x7ff7329a7de5+14895]
-	chromedriver!GetHandleVerifier [0x7ff7329a7e50+14900]
-	chromedriver!(No symbol) [0x7ff73270d5ad]
-	chromedriver!(No symbol) [0x7ff7327b5338]
-	chromedriver!(No symbol) [0x7ff732759df8]
-	chromedriver!(No symbol) [0x7ff73275ace3]
-	chromedriver!GetHandleVerifier [0x7ff732cbcc49+3296f9]
-	chromedriver!GetHandleVerifier [0x7ff732cb7375+323e25]
-	chromedriver!GetHandleVerifier [0x7ff732cdbc82+348732]
-	chromedriver!GetHandleVerifier [0x7ff7329c6045+32af5]
-	chromedriver!GetHandleVerifier [0x7ff7329cecec+3b79c]
-	chromedriver!GetHandleVerifier [0x7ff7329b1bc4+1e674]
-	chromedriver!GetHandleVerifier [0x7ff7329b1d54+1e804]
-	chromedriver!GetHandleVerifier [0x7ff7329960e7+2b97]
-	KERNEL32!BaseThreadInitThunk [0x7ffeb056e8d7+17]
-	ntdll!RtlUserThreadStart [0x7ffeb148c3fc+2c]
-</status>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:57.992028" level="INFO">Clicking element '//header//div[@style='display: inline-block; position: relative;']//span'.</msg>
+<arg>${Profile Image}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:57.991452" elapsed="0.083912"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${Logout}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-06-15T16:18:58.075633" elapsed="0.021685"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:18:58.098154" level="INFO">Clicking element '//span[normalize-space()='Logout']'.</msg>
+<arg>${Logout}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:18:58.097603" elapsed="0.092815"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:18:56.644194" elapsed="1.546431"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T16:18:58.190928" elapsed="1.386559"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:18:59.578014" elapsed="2.279928"/>
+</kw>
+<doc>Verify user can logout successfully</doc>
+<tag>Login</tag>
+<tag>Positive</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:18:53.469072" elapsed="8.389422"/>
 </test>
-<status status="FAIL" start="2026-06-08T15:55:40.091015" elapsed="7.793431"/>
+<test id="s1-s1-s1-t9" name="TC09 - Verify Username Field Visible" line="72">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:19:01.874478" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE8DBA50&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:19:01.873476" elapsed="0.001332"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:19:01.874993" elapsed="0.000417"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:19:01.875895" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:19:01.875562" elapsed="1.730526"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:19:03.611613" elapsed="0.386296"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:19:01.872740" elapsed="2.125385"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${username1}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T16:19:03.998463" elapsed="0.305673"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:19:04.305411" elapsed="2.246803"/>
+</kw>
+<doc>Verify username field is visible on the login page</doc>
+<tag>Login</tag>
+<tag>Positive</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:19:01.863753" elapsed="4.688863"/>
+</test>
+<test id="s1-s1-s1-t10" name="TC10 - Verify Password Field Visible" line="77">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:19:06.567189" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE8DB950&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:19:06.566483" elapsed="0.001729"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:19:06.568979" elapsed="0.002633"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:19:06.572240" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:19:06.571827" elapsed="2.139746"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:19:08.711834" elapsed="0.325153"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:19:06.566015" elapsed="2.472265"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${password}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T16:19:09.040132" elapsed="0.028442"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:19:09.069255" elapsed="2.301507"/>
+</kw>
+<doc>Verify password field is visible on the login page</doc>
+<tag>Login</tag>
+<tag>Positive</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:19:06.557637" elapsed="4.813562"/>
+</test>
+<test id="s1-s1-s1-t11" name="TC11 - Verify Login Button Visible" line="82">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:19:11.387938" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE8FC9B0&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:19:11.387271" elapsed="0.001568"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:19:11.389082" elapsed="0.000427"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:19:11.389962" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:19:11.389658" elapsed="1.742969"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:19:13.133117" elapsed="0.374662"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:19:11.386290" elapsed="2.122148"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SignIn}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T16:19:13.509331" elapsed="0.307167"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:19:13.817571" elapsed="2.270445"/>
+</kw>
+<doc>Verify login button is visible on the login page</doc>
+<tag>Login</tag>
+<tag>Positive</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:19:11.376885" elapsed="4.711603"/>
+</test>
+<test id="s1-s1-s1-t12" name="TC12 - Verify Password Masking" line="87">
+<kw name="Launch Browser" owner="Login_udk" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T16:19:16.105313" level="INFO">${chrome_options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000248CE8FDB80&gt;</msg>
+<var>${chrome_options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T16:19:16.104539" elapsed="0.001169"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${chrome_options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T16:19:16.105885" elapsed="0.000399"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:19:16.106715" level="INFO">Opening browser 'Chrome' to base url 'https://diwa-sit.tecnotree.com/diwa-web-ui/'.</msg>
+<arg>${URL}</arg>
+<arg>Chrome</arg>
+<arg>options=${chrome_options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T16:19:16.106425" elapsed="2.104595"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T16:19:18.211500" elapsed="0.282714"/>
+</kw>
+<status status="PASS" start="2026-06-15T16:19:16.103511" elapsed="2.390909"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${password}</arg>
+<arg>30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T16:19:18.496057" elapsed="0.042552"/>
+</kw>
+<kw name="Get Element Attribute" owner="SeleniumLibrary">
+<msg time="2026-06-15T16:19:18.571559" level="INFO">${type} = password</msg>
+<var>${type}</var>
+<arg>${password}</arg>
+<arg>type</arg>
+<doc>Returns the value of ``attribute`` from the element ``locator``.</doc>
+<status status="PASS" start="2026-06-15T16:19:18.539091" elapsed="0.033294"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${type}</arg>
+<arg>password</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-15T16:19:18.573523" elapsed="0.003455"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-15T16:19:18.577780" elapsed="2.261405"/>
+</kw>
+<doc>Verify password field is masked</doc>
+<tag>Login</tag>
+<tag>Positive</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-06-15T16:19:16.093228" elapsed="4.746498"/>
+</test>
+<status status="PASS" start="2026-06-15T16:18:11.824416" elapsed="69.023132"/>
 </suite>
-<status status="FAIL" start="2026-06-08T15:55:40.082352" elapsed="7.807046"/>
+<status status="PASS" start="2026-06-15T16:18:11.817111" elapsed="69.040589"/>
 </suite>
-<status status="FAIL" start="2026-06-08T15:55:40.038522" elapsed="7.855031"/>
+<status status="PASS" start="2026-06-15T16:18:11.780649" elapsed="69.082051"/>
 </suite>
 <statistics>
 <total>
-<stat pass="0" fail="1" skip="0">All Tests</stat>
+<stat pass="12" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
+<stat pass="12" fail="0" skip="0">Login</stat>
+<stat pass="6" fail="0" skip="0">Negative</stat>
+<stat pass="5" fail="0" skip="0">Positive</stat>
+<stat pass="12" fail="0" skip="0">Smoke</stat>
 </tag>
 <suite>
-<stat name="Diwa-Project" id="s1" pass="0" fail="1" skip="0">Diwa-Project</stat>
-<stat name="Test Suite" id="s1-s1" pass="0" fail="1" skip="0">Diwa-Project.Test Suite</stat>
-<stat name="Absa Profile creation" id="s1-s1-s1" pass="0" fail="1" skip="0">Diwa-Project.Test Suite.Absa Profile creation</stat>
+<stat name="Diwa-Project" id="s1" pass="12" fail="0" skip="0">Diwa-Project</stat>
+<stat name="Test Suite" id="s1-s1" pass="12" fail="0" skip="0">Diwa-Project.Test Suite</stat>
+<stat name="Absa Profile creation" id="s1-s1-s1" pass="12" fail="0" skip="0">Diwa-Project.Test Suite.Absa Profile creation</stat>
 </suite>
 </statistics>
 <errors>

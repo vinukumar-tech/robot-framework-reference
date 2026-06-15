@@ -102,3 +102,66 @@ TC12 - Verify Password Masking
     ${type}=    Get Element Attribute    ${password}    type
     Should Be Equal    ${type}    password
     Set Test Message    Password masking validation completed
+
+TC13 - Verify Page Title
+    [Documentation]    Verify login page title
+    [Tags]    Login    UI
+    Title Should Be    DIWA
+    Set Test Message    Login page title verified
+
+TC14 - Verify Login Page URL
+    [Documentation]    Verify login page URL
+    [Tags]    Login    UI
+    Location Should Contain    diwa-web-ui
+    Set Test Message    Login page URL verified
+
+TC15 - Verify Password Field Type
+    [Documentation]    Verify password field is masked
+    [Tags]    Login    Security
+    ${type}=    Get Element Attribute    ${password}    type
+    Should Be Equal    ${type}    password
+    Set Test Message    Password masking verified
+
+TC16 - Verify Username Field Enabled
+    [Documentation]    Verify username field is enabled
+    [Tags]    Login    UI
+    Element Should Be Enabled    ${username1}
+    Set Test Message    Username field enabled
+
+TC17 - Verify Password Field Enabled
+    [Documentation]    Verify password field is enabled
+    [Tags]    Login    UI
+    Element Should Be Enabled    ${password}
+    Set Test Message    Password field enabled
+
+TC18 - Verify Login Button Enabled
+    [Documentation]    Verify login button is enabled
+    [Tags]    Login    UI
+    Element Should Be Enabled    ${SignIn}
+    Set Test Message    Login button enabled
+
+TC19 - Username With Special Characters
+    [Documentation]    Verify login with special characters in username
+    [Tags]    Login    Negative
+    Absa Login    @@@@    ${VALID_PASSWORD}
+    Page Should Contain    Invalid
+    Set Test Message    Special character validation verified
+
+TC20 - Password With Special Characters
+    [Documentation]    Verify login with special characters in password
+    [Tags]    Login    Negative
+    Absa Login    ${VALID_USER}    @@@@
+    Page Should Contain    Invalid
+    Set Test Message    Password special character validation verified
+
+TC21 - Username With Leading Spaces
+    [Documentation]    Verify login with leading spaces in username
+    [Tags]    Login    Negative
+    Absa Login         ${VALID_USER}    ${VALID_PASSWORD}
+    Set Test Message    Leading space validation executed
+
+TC22 - Verify Forgot Password Link Visible
+    [Documentation]    Verify forgot password link visibility
+    [Tags]    Login    UI
+    Page Should Contain    Forgot Password
+    Set Test Message    Forgot password link verified
